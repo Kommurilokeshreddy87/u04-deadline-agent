@@ -1,0 +1,7 @@
+{
+  "note": "v1.1 data hashes, recorded 26 Dec 2026",
+  "files": {
+    "data/policies.json": "d9c4817bc9ef733932be3bebd023fd83c8bab01990734921aa976723da92f0e3",
+    "data/cases_50_v1.1.jsonl": "699b22bdcbfb1d1cca6783acaac8c323c746f7d9e8d35990d031bc084a4548e3"
+  }
+}

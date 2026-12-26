@@ -1,0 +1,26 @@
+{
+  "label": "SYNTHETIC - fictional policies, not real university rules",
+  "policies": [
+    {
+      "policy_id": "EXT-001",
+      "request_type": "academic_extension",
+      "version": 1,
+      "effective_from": "2026-11-01",
+      "effective_to": "2026-12-09",
+      "rule": {"hours_before_due": 48, "cutoff_local_time": "17:00", "policy_timezone": "Asia/Kolkata", "max_extension_days": 5},
+      "required_facts": ["course_code", "assessment_due", "reason", "supporting_document"],
+      "text": "SYNTHETIC. An extension request must be made at least 48 hours before the assessment due time, and no later than 17:00 IST on that day. Supporting document required."
+    },
+    {
+      "policy_id": "EXT-001",
+      "request_type": "academic_extension",
+      "version": 2,
+      "effective_from": "2026-12-10",
+      "effective_to": null,
+      "rule": {"hours_before_due": 72, "cutoff_local_time": "17:00", "policy_timezone": "Asia/Kolkata", "max_extension_days": 5},
+      "required_facts": ["course_code", "assessment_due", "reason", "supporting_document"],
+      "text": "SYNTHETIC. An extension request must be made at least 72 hours before the assessment due time, and no later than 17:00 IST on that day. Supporting document required."
+    }
+  ],
+  "authorized_exceptions": ["approved_accommodation", "documented_medical_emergency"]
+}

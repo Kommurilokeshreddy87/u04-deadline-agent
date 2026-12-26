@@ -1,0 +1,35 @@
+Dataset: 50 cases | by split {'dev': 12, 'test': 38}
+Gold status counts: {'checklist_ready': 21, 'flag_faculty_failed_rule': 14, 'needs_clarification': 9, 'human_review_exception': 6}
+Baseline vs oracle: 50/50 cases agree 
+Baseline metrics [all]: {'n': 50, 'complete_checklist_correct': '50/50', 'complete_checklist_rate': 1.0, 'clarification_accuracy': '50/50', 'clarification_rate': 1.0, 'outdated_deadline': '0/50', 'outdated_rate': 0.0, 'unauthorized_decisions': 0}
+Baseline metrics [dev]: {'n': 12, 'complete_checklist_correct': '12/12', 'complete_checklist_rate': 1.0, 'clarification_accuracy': '12/12', 'clarification_rate': 1.0, 'outdated_deadline': '0/12', 'outdated_rate': 0.0, 'unauthorized_decisions': 0}
+Baseline metrics [test]: {'n': 38, 'complete_checklist_correct': '38/38', 'complete_checklist_rate': 1.0, 'clarification_accuracy': '38/38', 'clarification_rate': 1.0, 'outdated_deadline': '0/38', 'outdated_rate': 0.0, 'unauthorized_decisions': 0}
+Wrote results/ and PROVENANCE.json
+
+===== pytest -v =====
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/u04_project
+plugins: platformdirs-4.13.0
+collecting ... collected 17 items
+
+tests/test_baseline.py::test_baseline_agrees_with_oracle_on_all_cases PASSED [  5%]
+tests/test_baseline.py::test_every_item_cites_policy_version_and_date PASSED [ 11%]
+tests/test_baseline.py::test_never_makes_academic_decisions_and_is_marked_draft PASSED [ 17%]
+tests/test_baseline.py::test_clarification_question_only_when_needed PASSED [ 23%]
+tests/test_baseline.py::test_metrics_perfect_for_baseline PASSED         [ 29%]
+tests/test_dataset.py::test_dataset_size_and_split PASSED                [ 35%]
+tests/test_dataset.py::test_template_never_crosses_splits_and_categories_in_both PASSED [ 41%]
+tests/test_dataset.py::test_generator_is_reproducible_with_fixed_seed PASSED [ 47%]
+tests/test_metrics.py::test_detects_outdated_deadline PASSED             [ 52%]
+tests/test_metrics.py::test_detects_wrong_clarification PASSED           [ 58%]
+tests/test_metrics.py::test_detects_unauthorized_decision_and_missing_citation PASSED [ 64%]
+tests/test_oracle.py::test_changed_deadline_v1_vs_v2 PASSED              [ 70%]
+tests/test_oracle.py::test_timezone_boundary PASSED                      [ 76%]
+tests/test_oracle.py::test_missing_prerequisite_asks_clarification PASSED [ 82%]
+tests/test_oracle.py::test_authorized_exception_goes_to_human PASSED     [ 88%]
+tests/test_oracle.py::test_failed_rule_is_flagged_not_decided PASSED     [ 94%]
+tests/test_oracle.py::test_unauthorized_exception_is_treated_as_ordinary_request PASSED [100%]
+
+============================== 17 passed ==============================

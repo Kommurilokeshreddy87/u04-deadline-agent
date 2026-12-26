@@ -1,0 +1,37 @@
+Windows PowerShell 5.1 — Windows rerun evidence
+Python: 3.11.9
+Platform: win32
+Pytest: 9.2.0
+Command: python -m pytest -v | Out-File -Encoding utf8 results\test_log_windows.txt
+
+The PowerShell activation script was blocked by the machine's execution policy. The project was still run with the installed Python interpreter. `python scripts\run_all.py` completed and reported:
+- Dataset: 50 cases (12 dev / 38 test)
+- Baseline vs oracle: 50/50 cases agree
+- All/dev/test checklist and clarification metrics: 100%
+- Outdated deadlines: 0/50
+- Unauthorized decisions: 0
+
+Pytest collected 21 items. All 21 passed:
+tests/test_baseline.py::test_baseline_agrees_with_oracle_on_all_cases [32mPASSED[0m[32m [  4%][0m
+tests/test_baseline.py::test_every_item_cites_policy_version_and_date [32mPASSED[0m[32m [  9%][0m
+tests/test_baseline.py::test_never_makes_academic_decisions_and_is_marked_draft [32mPASSED[0m[32m [ 14%][0m
+tests/test_baseline.py::test_clarification_question_only_when_needed [32mPASSED[0m[32m [ 19%][0m
+tests/test_baseline.py::test_metrics_perfect_for_baseline [32mPASSED[0m[32m         [ 23%][0m
+tests/test_dataset.py::test_dataset_size_and_split [32mPASSED[0m[32m                [ 28%][0m
+tests/test_dataset.py::test_template_never_crosses_splits_and_categories_in_both [32mPASSED[0m[32m [ 33%][0m
+tests/test_dataset.py::test_generator_is_reproducible_with_fixed_seed [32mPASSED[0m[32m [ 38%][0m
+tests/test_metrics.py::test_detects_outdated_deadline [32mPASSED[0m[32m             [ 42%][0m
+tests/test_metrics.py::test_detects_wrong_clarification [32mPASSED[0m[32m           [ 47%][0m
+tests/test_metrics.py::test_detects_unauthorized_decision_and_missing_citation [32mPASSED[0m[32m [ 52%][0m
+tests/test_oracle.py::test_changed_deadline_v1_vs_v2 [32mPASSED[0m[32m              [ 57%][0m
+tests/test_oracle.py::test_timezone_boundary [32mPASSED[0m[32m                      [ 61%][0m
+tests/test_oracle.py::test_missing_prerequisite_asks_clarification [32mPASSED[0m[32m [ 66%][0m
+tests/test_oracle.py::test_authorized_exception_goes_to_human [32mPASSED[0m[32m     [ 71%][0m
+tests/test_oracle.py::test_failed_rule_is_flagged_not_decided [32mPASSED[0m[32m     [ 76%][0m
+tests/test_oracle.py::test_unauthorized_exception_is_treated_as_ordinary_request [32mPASSED[0m[32m [ 80%][0m
+tests/test_oracle.py::test_notice_and_cutoff_boundaries [32mPASSED[0m[32m           [ 85%][0m
+tests/test_regression.py::test_c001_empty_checklist_is_not_complete [32mPASSED[0m[32m [ 90%][0m
+tests/test_regression.py::test_c001_wrong_citation_date_is_not_complete [32mPASSED[0m[32m [ 95%][0m
+tests/test_regression.py::test_c017_without_question_fails_clarification [32mPASSED[0m[32m [100%][0m
+
+============================== 21 passed in 0.13s ==============================

@@ -1,0 +1,45 @@
+{
+  "project": "U04 deadline-checking agent (SYNTHETIC data only)",
+  "generated_on": "2026-12-26",
+  "seed": 42,
+  "n_cases": 50,
+  "split": {
+    "dev": 12,
+    "test": 38
+  },
+  "python": "3.12.3",
+  "pydantic": "2.14.4",
+  "policy_file": {
+    "path": "data/policies.json",
+    "sha256": "d9c4817bc9ef733932be3bebd023fd83c8bab01990734921aa976723da92f0e3"
+  },
+  "dataset_file": {
+    "path": "data/cases_50_v1.1.jsonl",
+    "sha256": "699b22bdcbfb1d1cca6783acaac8c323c746f7d9e8d35990d031bc084a4548e3"
+  },
+  "baseline_outputs": {
+    "path": "results/v1.2/baseline_outputs.json",
+    "sha256": "d916f960bbfc79a1096779812a56b93167132971a219a8b62884c2a31ba592cc"
+  },
+  "oracle": "src/u04/oracle.py (zoneinfo/datetime)",
+  "baseline_date_logic": "src/u04/tools.py (epoch seconds, fixed IST offset)",
+  "note": "Date rule v1.1, code fixes of 26 Dec. H01-H16 restored; student checks of H01-H16 and 12 dev cases pending. No language model used.",
+  "manifest_script": {
+    "path": "scripts/make_manifest.py",
+    "sha256": "fcd7d9b798dda46d1ec93d47839b04a9bdc2050cebb38f2fd5f50c0f4607387f"
+  },
+  "windows_verification": {
+    "python": "3.11.9",
+    "pytest": "9.2.0",
+    "tests": "21 passed",
+    "evaluation": "50/50 baseline-oracle agreement",
+    "log": "results/test_log_windows.txt",
+    "note": "23 Dec code only; rerun pending for 26 Dec changes"
+  },
+  "linux_verification_26dec": "73 passed in 0.22s",
+  "dataset_v2": {
+    "data/v2/dev_30.jsonl": "202207f9c96a05c83c03bb2ba5b8e5663f0115c4b7040dea909f046e09d1b7b0",
+    "data/v2/final_90.jsonl": "1ef2074f736e928d9c513f39925fae924a477d681e5044fef077d4b235e9f647"
+  },
+  "llm_methods": "code written 26 Dec, not yet run with a real model"
+}

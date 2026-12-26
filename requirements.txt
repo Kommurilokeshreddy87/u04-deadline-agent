@@ -1,0 +1,4 @@
+pydantic>=2.0
+pytest>=7.0
+openpyxl>=3.1   # only for the Excel export of the dataset
+tzdata          # IANA time-zone data; required by zoneinfo on Windows

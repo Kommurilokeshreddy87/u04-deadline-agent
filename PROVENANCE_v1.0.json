@@ -1,0 +1,27 @@
+{
+  "project": "U04 deadline-checking agent (SYNTHETIC data only)",
+  "generated_on": "2026-12-17",
+  "seed": 42,
+  "n_cases": 50,
+  "split": {
+    "dev": 12,
+    "test": 38
+  },
+  "python": "3.11.9",
+  "pydantic": "2.14.4",
+  "policy_file": {
+    "path": "data/policies.json",
+    "sha256": "d9c4817bc9ef733932be3bebd023fd83c8bab01990734921aa976723da92f0e3"
+  },
+  "dataset_file": {
+    "path": "data/cases_50.jsonl",
+    "sha256": "c176cfab86114048b04f2855b407ab47e55b35c203c1c4ac9ab5c6016aab9d5f"
+  },
+  "baseline_outputs": {
+    "path": "results/baseline_outputs.json",
+    "sha256": "3dd847f62507aa2c28b6d37f7cd7013d34415916e25db5e531858003562d5c8c"
+  },
+  "oracle": "src/u04/oracle.py (zoneinfo/datetime)",
+  "baseline_date_logic": "src/u04/tools.py (epoch seconds, fixed IST offset)",
+  "note": "Labels are produced by the oracle; 12 of 50 hand-verified (docs/validation_log.md). No language model used yet."
+}

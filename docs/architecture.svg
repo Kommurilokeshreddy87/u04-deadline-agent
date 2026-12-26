@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1F4E78"/></marker>
+    <marker id="g" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#7F7F7F"/></marker>
+  </defs>
+  <rect width="960" height="560" fill="#ffffff"/>
+  <text x="480" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1F4E78">U04 - Deadline-checking agent: architecture and scope</text>
+  <text x="480" y="52" text-anchor="middle" font-size="12" fill="#C00000">SYNTHETIC data only. Every tool is READ-ONLY. Nothing is ever submitted. Final decisions stay with the responsible faculty member.</text>
+
+  <!-- request -->
+  <rect x="30" y="170" width="150" height="90" rx="10" fill="#DDEBF7" stroke="#1F4E78" stroke-width="2"/>
+  <text x="105" y="202" text-anchor="middle" font-size="14" font-weight="bold">Academic request</text>
+  <text x="105" y="222" text-anchor="middle" font-size="11">fictional extension</text>
+  <text x="105" y="238" text-anchor="middle" font-size="11">request (v1 scope)</text>
+
+  <!-- tools group -->
+  <rect x="240" y="80" width="330" height="290" rx="12" fill="#F2F2F2" stroke="#7F7F7F" stroke-dasharray="6,4"/>
+  <text x="405" y="102" text-anchor="middle" font-size="13" font-weight="bold" fill="#404040">Typed read-only tools (pydantic) - src/u04/tools.py</text>
+  <rect x="260" y="118" width="290" height="62" rx="8" fill="#FFFFFF" stroke="#1F4E78"/>
+  <text x="405" y="142" text-anchor="middle" font-size="13" font-weight="bold">tool_get_policy</text>
+  <text x="405" y="162" text-anchor="middle" font-size="11">versioned SYNTHETIC policies (data/policies.json)</text>
+  <rect x="260" y="196" width="290" height="62" rx="8" fill="#FFFFFF" stroke="#1F4E78"/>
+  <text x="405" y="220" text-anchor="middle" font-size="13" font-weight="bold">tool_compute_deadline</text>
+  <text x="405" y="240" text-anchor="middle" font-size="11">epoch arithmetic, IST cutoff, any time zone</text>
+  <rect x="260" y="274" width="290" height="80" rx="8" fill="#FFFFFF" stroke="#1F4E78"/>
+  <text x="405" y="298" text-anchor="middle" font-size="12" font-weight="bold">tool_get_state, tool_is_authorized_exception</text>
+  <text x="405" y="318" text-anchor="middle" font-size="11">which facts are present or missing;</text>
+  <text x="405" y="334" text-anchor="middle" font-size="11">is the claimed exception authorized?</text>
+
+  <!-- baseline / agent -->
+  <rect x="620" y="130" width="150" height="190" rx="10" fill="#E2EFDA" stroke="#548235" stroke-width="2"/>
+  <text x="695" y="158" text-anchor="middle" font-size="13" font-weight="bold">Systems compared</text>
+  <text x="695" y="184" text-anchor="middle" font-size="11" font-weight="bold">B2 rules workflow</text>
+  <text x="695" y="199" text-anchor="middle" font-size="11">DONE (baseline.py)</text>
+  <text x="695" y="226" text-anchor="middle" font-size="11" font-weight="bold">B1 retrieval-only</text>
+  <text x="695" y="241" text-anchor="middle" font-size="11">planned (21 Dec - 3 Jan)</text>
+  <text x="695" y="268" text-anchor="middle" font-size="11" font-weight="bold">Tool-grounded agent</text>
+  <text x="695" y="283" text-anchor="middle" font-size="11">planned (local LLM)</text>
+  <text x="695" y="305" text-anchor="middle" font-size="10" fill="#404040">same policy corpus</text>
+
+  <!-- checklist -->
+  <rect x="810" y="170" width="125" height="90" rx="10" fill="#FFF2CC" stroke="#BF9000" stroke-width="2"/>
+  <text x="872" y="198" text-anchor="middle" font-size="13" font-weight="bold">Evidence-backed</text>
+  <text x="872" y="214" text-anchor="middle" font-size="13" font-weight="bold">checklist</text>
+  <text x="872" y="236" text-anchor="middle" font-size="10">policy ID + version</text>
+  <text x="872" y="249" text-anchor="middle" font-size="10">+ date on every item</text>
+
+  <!-- arrows main flow -->
+  <line x1="180" y1="215" x2="238" y2="215" stroke="#1F4E78" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="570" y1="225" x2="618" y2="225" stroke="#1F4E78" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="770" y1="215" x2="808" y2="215" stroke="#1F4E78" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <!-- output statuses -->
+  <rect x="610" y="400" width="335" height="130" rx="10" fill="#FFFFFF" stroke="#BF9000"/>
+  <text x="777" y="422" text-anchor="middle" font-size="12" font-weight="bold">Four possible statuses (never an approval)</text>
+  <text x="622" y="444" font-size="11">checklist_ready  - complete and on time</text>
+  <text x="622" y="462" font-size="11">needs_clarification  - ask the student for missing facts</text>
+  <text x="622" y="480" font-size="11">flag_faculty_failed_rule  - late: refer to faculty</text>
+  <text x="622" y="498" font-size="11">human_review_exception  - authorized exception: faculty decides</text>
+  <text x="622" y="518" font-size="10" fill="#C00000">Precedence: exception > missing facts > late > ready</text>
+  <line x1="872" y1="260" x2="872" y2="398" stroke="#BF9000" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- oracle / dataset -->
+  <rect x="30" y="400" width="560" height="130" rx="10" fill="#FCE4D6" stroke="#C55A11" stroke-width="2"/>
+  <text x="310" y="424" text-anchor="middle" font-size="13" font-weight="bold">Evaluation only (not used by the systems at run time)</text>
+  <text x="50" y="450" font-size="12">Gold oracle (src/u04/oracle.py): zoneinfo/datetime date logic, separate from the tools</text>
+  <text x="50" y="470" font-size="12">Dataset: 50 SYNTHETIC cases (12 dev / 38 test), split by scenario template, seed 42</text>
+  <text x="50" y="490" font-size="12">Metrics: complete-checklist correctness, clarification accuracy,</text>
+  <text x="50" y="506" font-size="12">outdated-deadline frequency, unauthorized decisions (target 0), tool calls, latency</text>
+  <line x1="620" y1="330" x2="470" y2="398" stroke="#7F7F7F" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#g)"/>
+  <text x="600" y="385" font-size="10" fill="#595959">outputs compared with gold</text>
+</svg>
