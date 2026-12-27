@@ -1,6 +1,6 @@
 # Local model and generation settings
 
-**Status: model installed on 17 Dec 2026 (Ollama 0.40.23). No language model has been run on the project cases yet.**
+**Status: model installed on 17 Dec 2026 (Ollama 0.40.23). Partial retrieval-only run on 26 Dec 2026: 23 of 30 development cases (see `PARTIAL_LLM_RUN.md`). The agent has not been run.**
 
 | Item | Value |
 |---|---|

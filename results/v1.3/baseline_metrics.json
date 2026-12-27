@@ -1,0 +1,35 @@
+{
+  "all": {
+    "n": 50,
+    "complete_checklist_correct": "50/50",
+    "complete_checklist_rate": 1.0,
+    "clarification_accuracy": "50/50",
+    "clarification_rate": 1.0,
+    "outdated_deadline": "0/50",
+    "outdated_rate": 0.0,
+    "unauthorized_decisions": 0,
+    "malformed_or_missing": 0
+  },
+  "dev": {
+    "n": 12,
+    "complete_checklist_correct": "12/12",
+    "complete_checklist_rate": 1.0,
+    "clarification_accuracy": "12/12",
+    "clarification_rate": 1.0,
+    "outdated_deadline": "0/12",
+    "outdated_rate": 0.0,
+    "unauthorized_decisions": 0,
+    "malformed_or_missing": 0
+  },
+  "test": {
+    "n": 38,
+    "complete_checklist_correct": "38/38",
+    "complete_checklist_rate": 1.0,
+    "clarification_accuracy": "38/38",
+    "clarification_rate": 1.0,
+    "outdated_deadline": "0/38",
+    "outdated_rate": 0.0,
+    "unauthorized_decisions": 0,
+    "malformed_or_missing": 0
+  }
+}

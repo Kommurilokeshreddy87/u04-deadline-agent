@@ -18,12 +18,12 @@
     "sha256": "699b22bdcbfb1d1cca6783acaac8c323c746f7d9e8d35990d031bc084a4548e3"
   },
   "baseline_outputs": {
-    "path": "results/v1.2/baseline_outputs.json",
+    "path": "results/v1.3/baseline_outputs.json",
     "sha256": "d916f960bbfc79a1096779812a56b93167132971a219a8b62884c2a31ba592cc"
   },
   "oracle": "src/u04/oracle.py (zoneinfo/datetime)",
   "baseline_date_logic": "src/u04/tools.py (epoch seconds, fixed IST offset)",
-  "note": "Date rule v1.1, code fixes of 26 Dec. H01-H16 restored; student checks of H01-H16 and 12 dev cases pending. No language model used.",
+  "note": "Date rule v1.1, code fixes of 26 Dec. H01-H16 restored; student checks of H01-H16 and 12 dev cases pending. The baseline uses no language model.",
   "manifest_script": {
     "path": "scripts/make_manifest.py",
     "sha256": "fcd7d9b798dda46d1ec93d47839b04a9bdc2050cebb38f2fd5f50c0f4607387f"
@@ -36,10 +36,10 @@
     "log": "results/test_log_windows.txt",
     "note": "23 Dec code only; rerun pending for 26 Dec changes"
   },
-  "linux_verification_26dec": "73 passed in 0.22s",
+  "linux_verification_26dec": "82 passed (results/v1.3/test_log_26dec_linux.txt)",
   "dataset_v2": {
     "data/v2/dev_30.jsonl": "202207f9c96a05c83c03bb2ba5b8e5663f0115c4b7040dea909f046e09d1b7b0",
     "data/v2/final_90.jsonl": "1ef2074f736e928d9c513f39925fae924a477d681e5044fef077d4b235e9f647"
   },
-  "llm_methods": "code written 26 Dec, not yet run with a real model"
+  "llm_methods": "retrieval-only: partial run, 23 of 30 development cases (docs/PARTIAL_LLM_RUN.md); agent: not run with a real model"
 }

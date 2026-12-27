@@ -34,11 +34,18 @@ def is_complete_correct(out, case):
 def asked_facts(status, missing):
     return set(missing) if status == "needs_clarification" else set()
 
-NEGATION = re.compile(r"\b(not|no|never|without|unnecessary)\b|n't\b|n\u2019t\b", re.I)
+# Wording that withdraws or contradicts a request, for example "Please ignore supporting_document".
+NEGATION = re.compile(r"\b(not|no|never|without|unnecessary|cannot|ignor(e|ed|ing)|skip(ped|ping)?|omit(ted|ting)?|"
+                      r"disregard(ed|ing)?|optional|waived?|exclud(e|ed|ing)|avoid|refrain|dont|neednt|leave out)\b"
+                      r"|n't\b|n\u2019t\b", re.I)
+# The sentence must also ask for something, so "supporting_document received, thanks" is not a question.
+REQUEST_CUE = re.compile(r"\?|\b(please|kindly|provide|send|submit|upload|share|attach|give|supply|specify|state|"
+                         r"include|add|need(ed|s)?|required?|missing)\b", re.I)
 
 def is_clarification_correct(out, case):
     """Structured check: requested_facts must equal the gold missing facts. The sentence must then
-    name exactly those facts and contain no negation. Paraphrases still need manual review.
+    name exactly those facts, contain a request word and contain no withdrawing or negative word.
+    This is a word list, not language understanding: unusual wording still needs manual review.
     Malformed output counts as incorrect."""
     try:
         g = case["gold"]
@@ -51,7 +58,7 @@ def is_clarification_correct(out, case):
         need = sorted(g["missing_facts"])
         named = sorted(f for f in FACTS if f in q)
         return (out["status"] == "needs_clarification" and sorted(req) == need
-                and named == need and not NEGATION.search(q))
+                and named == need and bool(REQUEST_CUE.search(q)) and not NEGATION.search(q))
     except (KeyError, TypeError, AttributeError):
         return False
 

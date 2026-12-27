@@ -29,7 +29,7 @@ for c in cases:
 print(f"Baseline vs oracle: {len(cases) - len(mismatch)}/{len(cases)} cases agree", mismatch or "")
 print("NOTE: this checks date arithmetic only; oracle and baseline share the policy file and status precedence.")
 
-res = ROOT / "results" / "v1.2"; res.mkdir(parents=True, exist_ok=True)
+res = ROOT / "results" / "v1.3"; res.mkdir(parents=True, exist_ok=True)
 (res / "baseline_outputs.json").write_text(json.dumps(outputs, indent=2), encoding="utf-8", newline="\n")
 scores = {}
 for s in ("all", "dev", "test"):
@@ -48,4 +48,4 @@ record = {"run_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")
           "code_version_sha256": {f.relative_to(ROOT).as_posix(): sha256_file(f) for f in code_files},
           "agreement": f"{len(cases) - len(mismatch)}/{len(cases)}"}
 (res / "run_record.json").write_text(json.dumps(record, indent=2), encoding="utf-8", newline="\n")
-print("Wrote results/baseline_outputs.json, baseline_metrics.json, run_record.json")
+print("Wrote results/v1.3/baseline_outputs.json, baseline_metrics.json, run_record.json")

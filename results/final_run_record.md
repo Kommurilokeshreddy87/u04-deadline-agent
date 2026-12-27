@@ -33,3 +33,6 @@ Command: `python -m pytest -v`
 
 ## Update 26 Dec 2026 (supersedes the items above)
 Commands: `python scripts/evaluate.py`; `python -m pytest -v`. Linux, Python 3.12.3: 67 passed in 0.19s. H01-H16 restored. Windows rerun pending.
+
+## Update 26 Dec 2026, evening
+Commands: `python scripts/evaluate.py`; `python -m pytest -v`. Linux: 82 passed. Baseline vs oracle 50/50. Outputs in `results/v1.3/`. Windows rerun and student checks pending.

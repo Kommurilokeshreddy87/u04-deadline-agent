@@ -63,3 +63,10 @@ Project: U04 - A deadline-checking agent for academic requests (SYNTHETIC data o
 - Added src/u04/llm.py, scripts/run_llm.py, separate correct-ask / non-ask counts, failed tool calls, cold/warm latency. Outdated-deadline denominator is now outputs with a stated deadline.
 - Tested with a stand-in model only: 73 passed in 0.22s. NOT yet run with llama3.2:3b; no model results exist.
 - Run on development cases only: python scripts/run_llm.py. Final 90 stay unused until methods are frozen.
+
+## 26 Dec 2026 (evening) - Scoring and record corrections (made with AI assistance: Claude, in a session run by Vaibhav; for Lokesh to review)
+- Clarification scoring now also rejects withdrawing words ("ignore", "optional", "skip", "omit" and similar) and sentences that contain no request. 9 tests added. It is still a word list; manual review of model questions is needed.
+- Linux: 82 tests passed (`results/v1.3/test_log_26dec_linux.txt`). Baseline vs oracle 50/50 (regression only). New outputs are in results/v1.3/; v1.2 and earlier are unchanged.
+- README, KNOWN_ISSUES, METRICS, MODEL_SETTINGS and PROVENANCE updated. Removed the claim that 12 labels were hand-verified (also stated in the 17 Dec entry above): that worksheet was an AI-assisted draft. The H01-H16 v1.1 note no longer says "by hand".
+- Partial retrieval-only model run recorded: 23 of 30 development cases, 0/23 complete checklists correct (`docs/PARTIAL_LLM_RUN.md`). Agent not run. Final 90 not used. This supersedes "no model results exist" above.
+- Pending: student check of the 12 development cases and H01-H16, Windows rerun, full development run of both model methods, independent label review.

@@ -1,6 +1,6 @@
-"""Hand-worked expected outcomes (tests/handchecked_cases.json) checked against BOTH the oracle and the baseline.
-These expectations were written from the policy text, not produced by the code, so they test policy
-reasoning (version selection, boundaries, precedence), not only the agreement of two date calculations."""
+"""H01-H16 expected outcomes (tests/handchecked_cases_v1.1.json) checked against BOTH the oracle and the baseline.
+The v1.1 expectations were recalculated with AI assistance; the student's own check is pending (docs/H01_H16_status.md).
+Treat them as regression cases for version selection, boundaries and precedence, not as independent validation."""
 import json
 from pathlib import Path
 import pytest
